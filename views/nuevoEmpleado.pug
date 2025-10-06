@@ -1,0 +1,44 @@
+extends layout.pug 
+
+block content
+    h2 Crear Nuevo Empleado
+    
+    form(action="/api/empleados" method="POST")
+        
+        // Campo Nombre
+        div
+            label(for="nombre") Nombre Completo:
+            input(type="text" id="nombre" name="nombre" required)
+            
+        // Campo Documento/DNI
+        div
+            label(for="documento") Documento/DNI:
+            input(type="text" id="documento" name="documento" required)
+            
+        // Campo Dirección
+        div
+            label(for="direccion") Dirección:
+            input(type="text" id="direccion" name="direccion")
+            
+        // Campo Teléfono
+        div
+            label(for="telefono") Teléfono:
+            input(type="text" id="telefono" name="telefono")
+            
+        // Campo Área
+        div
+            label(for="area") Área de Trabajo:
+            select(id="area" name="area" required)
+                option(value="Operaciones") Operaciones
+                option(value="Almacén") Almacén
+                option(value="Administración") Administración
+        
+        // Campo Rol
+        div
+            label(for="rol") Rol/Puesto:
+            input(type="text" id="rol" name="rol" required)
+        
+        hr
+        button(type="submit") Guardar Empleado
+        | 
+        a(href='/empleados') Cancelar y Volver

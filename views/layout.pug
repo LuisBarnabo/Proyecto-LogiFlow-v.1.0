@@ -1,0 +1,31 @@
+doctype html
+html(lang='es')
+    head
+        meta(charset='utf-8')
+        meta(name='viewport' content='width=device-width, initial-scale=1.0')
+        title LogiFlow | #{titulo} 
+        style.
+            a:link, 
+            a:visited {
+                color: blue;
+                text-decoration: none; 
+            }
+            
+            a:hover {
+                color: darkblue;
+                text-decoration: underline;
+            }
+    body
+        header
+            h1 LogiFlow - NexusDevs 
+            nav
+                ul
+                    li
+                        a(href='/') Inicio
+                        
+        main
+            block content 
+
+        footer
+            hr
+            p &copy; #{new Date().getFullYear()} NexusDevs

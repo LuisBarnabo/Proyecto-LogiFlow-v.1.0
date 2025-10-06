@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "nombre": "Sofia Pérez",
+    "documento": "35876543",
+    "direccion": "Av. San Martín 123",
+    "telefono": "1165432101",
+    "rol": "Administrador",
+    "area": "Administracion",
+    "activo": true,
+    "fechaAlta": "2024-09-01T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "nombre": "Juan García",
+    "documento": "28123456",
+    "direccion": "Calle 45 Sur 89",
+    "telefono": "1169876542",
+    "rol": "Supervisor",
+    "area": "Almacen",
+    "activo": true,
+    "fechaAlta": "2024-09-05T11:30:00.000Z"
+  },
+  {
+    "id": 3,
+    "nombre": "Martín López",
+    "documento": "40987654",
+    "direccion": "Ruta Nacional 7 Km 5",
+    "telefono": "1161234563",
+    "rol": "Operador",
+    "area": "Operaciones",
+    "activo": true,
+    "fechaAlta": "2024-09-10T14:45:00.000Z"
+  },
+  {
+    "id": 4,
+    "nombre": "Luis Barnabo",
+    "documento": "34099396",
+    "direccion": "Ramos Mejia 768",
+    "telefono": "2615157680",
+    "rol": "Administrador",
+    "area": "Administracion",
+    "activo": false,
+    "fechaAlta": "2025-09-21T20:15:18.589Z"
+  },
+  {
+    "id": 5,
+    "nombre": "Martin Perez",
+    "documento": "39604894",
+    "direccion": "SiempreViva 123",
+    "telefono": "2615157680",
+    "rol": "operario",
+    "area": "Almacén",
+    "activo": false,
+    "fechaAlta": "2025-09-29T00:10:29.678Z"
+  }
+]

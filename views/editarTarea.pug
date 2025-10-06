@@ -1,0 +1,50 @@
+extends layout.pug 
+
+block content   
+    h2 Editar Tarea 
+
+    form(action="/api/tareas/" + tarea.idTarea method="POST")
+        input(type="hidden" name="idTarea" value=tarea.idTarea)
+
+        div 
+            label(for="titulo") Título: 
+            input(type="text" id="titulo" name="titulo" required value=tarea.titulo)
+
+        div 
+            label(for="descripcion") Descripción: 
+            textarea(id="descripcion" name="descripcion")=tarea.descripcion
+
+        div 
+            label(for="empleadoId") Asignada a (ID de Empleado): 
+            input(type="number" id="empleadoId" name="empleadoId" required value=tarea.empleadoId)
+
+        div 
+            label(for="area") Área: 
+            select(id="area" name="area" required)
+                option(value="Administracion" selected=tarea.area === 'Administracion') Administracion 
+                option(value="Operaciones" selected=tarea.area === 'Operaciones') Operaciones 
+                option(value="Almacen" selected=tarea.area === 'Almacen') Almacén
+
+        div 
+            label(for="estado") Estado: 
+            select(id="estado" name="estado" required)
+                option(value="Pendiente" selected=tarea.estado === 'Pendiente') Pendiente 
+                option(value="En Progreso" selected=tarea.estado === 'En Progreso') En Progreso 
+                option(value="Finalizada" selected=tarea.estado === 'Finalizada') Finalizada
+
+        div 
+            label(for="prioridad") Prioridad: 
+            select(id="prioridad" name="prioridad" required)
+                option(value="alta" selected=tarea.prioridad === 'alta') Alta 
+                option(value="media" selected=tarea.prioridad === 'media') Media 
+                option(value="baja" selected=tarea.prioridad === 'baja') Baja
+
+        div 
+            label(for="fechaVencimiento") Fecha de Vencimiento: 
+            - const vencimiento = tarea.fechaVencimiento ? tarea.fechaVencimiento.split('T')[0] : ''
+            input(type="date" id="fechaVencimiento" name="fechaVencimiento" required value=vencimiento)
+
+        hr
+        button(type="submit") Guardar Cambios 
+        |
+        a(href='/tareas') Cancelar y Volver

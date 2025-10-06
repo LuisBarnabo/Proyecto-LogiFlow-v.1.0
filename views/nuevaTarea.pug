@@ -1,0 +1,46 @@
+extends layout.pug 
+
+block content
+    h2 Crear Nueva Tarea
+    
+    form(action="/api/tareas" method="POST")
+        
+        // Campo Área (Determina las tareas posibles)
+        div
+            label(for="area") Área de Operación:
+            select(id="area" name="area" required)
+                option(value="") -- Seleccione un Área --
+                option(value="Administracion") Administración
+                option(value="Operaciones") Operaciones
+                option(value="Almacen") Almacén
+                
+
+        // Campo Título (Tareas Posibles)
+        div
+            label(for="titulo") Título de la Tarea:
+            input(type="text" id="titulo" name="titulo" placeholder="Ej: Planificar ruta de entrega" required)
+            
+        // Campo Prioridad
+        div
+            label(for="prioridad") Prioridad:
+            select(id="prioridad" name="prioridad" required)
+                option(value="media") Media (Por defecto)
+                option(value="alta") Alta
+                option(value="baja") Baja
+
+        div
+            label(for="empleadoId") Asignar a Empleado:
+            select(id="empleadoId" name="empleadoId" required) 
+                option(value="") -- Seleccione un Empleado --
+                    each empleado in empleados
+                        option(value=empleado.id)= empleado.nombre
+
+        // Campo Fecha de Vencimiento
+        div
+            label(for="fechaVencimiento") Fecha de Vencimiento:
+            input(type="date" id="fechaVencimiento" name="fechaVencimiento" required)
+
+        hr
+        button(type="submit") Guardar Tarea
+        | 
+        a(href='/tareas') Cancelar y Volver

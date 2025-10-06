@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "area": "Administración"
+    },
+    {
+        "id": 2,
+        "area": "Operaciones"
+    },
+    {
+        "id": 3,
+        "area": "Almacén"
+    }
+]

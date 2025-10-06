@@ -1,0 +1,22 @@
+extends layout.pug 
+
+block content
+    h2 Módulos Principales
+    p Seleccione la acción que desea realizar:
+
+    div
+        h3 Gestión de Empleados
+        ul
+            li
+                a(href='/empleados/nuevo') Nuevo Empleado
+            li 
+                a(href='/empleados') Listado de Empleados
+            
+            
+    div
+        h3 Gestión de Tareas
+        ul 
+            li 
+                a(href='/tareas/nueva') Nueva Tarea
+            li 
+                a(href='/tareas') Listado de Tareas

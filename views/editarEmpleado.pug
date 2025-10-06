@@ -1,0 +1,45 @@
+extends layout.pug 
+
+block content 
+    h2 Editar Empleado 
+
+    form(action="/api/empleados/" + empleado.id method="POST")
+        input(type="hidden" name="id" value=empleado.id)
+
+        div 
+            label(for="nombre") Nombre Completo: 
+            input(type="text" id="nombre" name="nombre" required value=empleado.nombre)
+
+        div 
+            label(for="documento") Documento/DNI: 
+            input(type="text" id="documento" name="documento" required value=empleado.documento)
+
+        div 
+            label(for="direccion") Dirección: 
+            input(type="text" id="direccion" name="direccion" value=empleado.direccion)
+
+        div 
+            label(for="telefono") Teléfono: 
+            input(type="text" id="telefono" name="telefono" value=empleado.telefono)
+
+        div 
+            label(for="area") Área de Trabajo: 
+            select(id="area" name="area" required)
+                option(value="Operaciones" selected=empleado.area === 'Operaciones') Operaciones
+                option(value="Almacen" selected=empleado.area === 'Almacen') Almacén
+                option(value="Administracion" selected=empleado.area === 'Administracion') Administración
+
+        div 
+            label(for="rol") Rol/Puesto: 
+            input(type="text" id="rol" name="rol" required value=empleado.rol)
+
+        div 
+            label(for="activo") Estado: 
+            select(id="activo" name="activo" required)
+                option(value="true" selected=empleado.activo === true) Activo 
+                option(value="false" selected=empleado.activo === false) De Baja   
+
+        hr
+        button(type="submit") Guardar Cambios 
+        |
+        a(href='/empleados') Cancelar y Volver

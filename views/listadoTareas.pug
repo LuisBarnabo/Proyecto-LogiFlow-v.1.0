@@ -1,0 +1,76 @@
+extends layout.pug 
+
+block content
+    h2 Listado de Tareas
+    
+    p
+        a(href='/tareas/nueva') + Crear Nueva Tarea
+        | | 
+        a(href='/') Volver al Inicio
+
+    // 💡 FORMULARIO DE FILTROS COMBINADOS
+    form(action="/tareas" method="GET")
+        fieldset
+            legend Filtros de Búsqueda
+            
+            // Filtro por Estado
+            div
+                label(for="estado") Estado: 
+                select(name="estado" id="estado")
+                    option(value="" selected=(filtroEstado === '')) -- Todos --
+                    option(value="Pendiente" selected=(filtroEstado === 'Pendiente')) Pendiente
+                    option(value="En%20Proceso" selected=(filtroEstado === 'En Proceso')) En Proceso
+                    option(value="Finalizada" selected=(filtroEstado === 'Finalizada')) Finalizada
+            
+            // Filtro por Prioridad
+            div
+                label(for="prioridad") Prioridad: 
+                select(name="prioridad" id="prioridad")
+                    option(value="" selected=(filtroPrioridad === '')) -- Todas --
+                    option(value="Alta" selected=(filtroPrioridad === 'Alta')) Alta
+                    option(value="Media" selected=(filtroPrioridad === 'Media')) Media
+                    option(value="Baja" selected=(filtroPrioridad === 'Baja')) Baja
+
+            // Filtros de Fecha (Rango de Creación)
+            div
+                label(for="creacion_desde") Creada Desde:
+                input(type="date" name="creacion_desde" id="creacion_desde" value=filtroCreacionDesde)
+                label(for="vencimiento_hasta") Vence Hasta:
+                input(type="date" name="vencimiento_hasta" id="vencimiento_hasta" value=filtroVencimientoHasta)
+            
+            button(type="submit") Aplicar Filtros
+            a(href='/tareas') Limpiar Filtro
+
+    hr
+    
+    // --- TABLA DE LISTADO DE TAREAS ---
+    table(border="1")
+        thead
+            tr
+                th ID
+                th Título
+                th Área
+                th Estado
+                th Prioridad
+                th Fecha Creación
+                th Fecha Vencimiento
+                th Acciones
+        tbody
+            each tarea in tareas
+                tr
+                    td= tarea.idTarea
+                    td= tarea.titulo
+                    td= tarea.area
+                    td= tarea.estado
+                    td= tarea.prioridad
+                    td= formatoFecha(tarea.fechaCreacion) 
+                    td= formatoFecha(tarea.fechaVencimiento)
+                    td
+                        a(href='/tareas/' + tarea.idTarea + '/editar') Editar
+                        | | 
+                        form(action='/api/tareas/' + tarea.idTarea + '/cancelar' method='POST' style='display:inline;')
+                            button(type='submit') Cancelar Tarea
+            
+            if tareas.length === 0
+                tr
+                    td(colspan="8") No se encontraron tareas que coincidan con los filtros.

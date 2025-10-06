@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "rol": "Administrador"
+    },
+    {
+        "id": 2,
+        "rol": "Supervisor"
+    },
+    {
+        "id": 3,
+        "rol": "Operador"
+    }
+]

@@ -1,0 +1,57 @@
+extends layout.pug 
+
+block content
+    h2 Listado de Empleados
+    
+    p
+        a(href='/empleados/nuevo') + Crear Nuevo Empleado
+        | 
+        a(href='/') | Volver al Inicio
+
+    // 💡 Formulario de Filtros
+    form(action="/empleados" method="GET")
+        fieldset
+            legend Buscar y Filtrar
+            label(for="estado") Estado: 
+            select(name="estado" id="estado")
+                option(value="") -- Todos --
+                option(value="activos") Activos
+                option(value="inactivos") De Baja
+            
+            label(for="area") Área: 
+            input(type="text" name="area" id="area" placeholder="Ej: almacen")
+            
+            button(type="submit") Aplicar Filtro
+            a(href='/empleados') Limpiar Filtro 
+
+    hr
+    
+    // --- Tabla de Listado ---
+    table(border="1")
+        thead
+            tr
+                th ID
+                th Nombre
+                th Documento
+                th Área
+                th Rol
+                th Estado
+                th Acciones
+        tbody
+            each empleado in empleados
+                tr
+                    td= empleado.id
+                    td= empleado.nombre
+                    td= empleado.documento
+                    td= empleado.area
+                    td= empleado.rol
+                    td= empleado.activo ? 'Activo' : 'Inactivo'
+                    td
+                        a(href='/empleados/' + empleado.id + '/editar') Editar
+                        | | 
+                        form(action='/api/empleados/' + empleado.id + '/darBaja' method='POST' style='display:inline;')
+                            button(type='submit') Dar de Baja
+            
+            if empleados.length === 0
+                tr
+                    td(colspan="7") No se encontraron empleados.

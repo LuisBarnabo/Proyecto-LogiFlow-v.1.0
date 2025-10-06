@@ -1,0 +1,61 @@
+[
+  {
+    "idTarea": 1,
+    "titulo": "Planificar ruta CABA",
+    "descripcion": "Optimizar la ruta de entrega para los 15 pedidos de Capital Federal.",
+    "area": "Operaciones",
+    "prioridad": "Alta",
+    "empleadoId": 3,
+    "fechaVencimiento": "2025-10-01T23:59:59.000Z",
+    "estado": "En proceso",
+    "fechaCreacion": "2025-09-18T09:00:00.000Z",
+    "fechaFinalizacion": null
+  },
+  {
+    "idTarea": 2,
+    "titulo": "Inventario cíclico Sector A",
+    "descripcion": "Realizar el recuento de los productos del sector de alta rotación (A-1 a A-10).",
+    "area": "Administracion",
+    "prioridad": "alta",
+    "empleadoId": 2,
+    "fechaVencimiento": "2025-09-25T00:00:00.000Z",
+    "estado": "En Progreso",
+    "fechaCreacion": "2025-09-19T10:15:00.000Z",
+    "fechaFinalizacion": null
+  },
+  {
+    "idTarea": 3,
+    "titulo": "Registrar incidencia Mendoza",
+    "descripcion": "Cargar al sistema el reporte de retraso en la entrega de Mendoza (envío #4567).",
+    "area": "Operaciones",
+    "prioridad": "Baja",
+    "empleadoId": 3,
+    "fechaVencimiento": "2025-09-22T12:00:00.000Z",
+    "estado": "Pendiente",
+    "fechaCreacion": "2025-09-19T11:00:00.000Z",
+    "fechaFinalizacion": null
+  },
+  {
+    "idTarea": 4,
+    "titulo": "Control de Ingreso Pallets",
+    "descripcion": "Verificar la documentación y el estado de 3 pallets de mercadería nueva del proveedor #105.",
+    "area": "Almacén",
+    "prioridad": "Alta",
+    "empleadoId": 2,
+    "fechaVencimiento": "2025-09-20T10:00:00.000Z",
+    "estado": "Finalizada",
+    "fechaCreacion": "2025-09-17T15:00:00.000Z",
+    "fechaFinalizacion": "2025-09-17T18:30:00.000Z"
+  },
+  {
+    "idTarea": 5,
+    "titulo": "Planificar ruta CABA",
+    "area": "Operaciones",
+    "prioridad": "baja",
+    "empleadoId": 5,
+    "fechaVencimiento": "2025-10-10T00:00:00.000Z",
+    "estado": "Cancelada",
+    "fechaCreacion": "2025-09-29T00:22:44.699Z",
+    "fechaFinalizacion": "2025-09-29T00:31:37.107Z"
+  }
+]
